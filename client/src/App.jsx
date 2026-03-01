@@ -1,35 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom"
+import Login from "./pages/Login"
+import AdminDashboard from "./pages/AdminDashboard"
+import EmployeeDashboard from "./pages/EmployeeDashboard"
+import PrivateRoutes from "./utils/PrivateRoutes"
+import RoleBaseRoutes from "./utils/RoleBaseRoutes"
+import AdminPage from "./components/dashboard/AdminPage"
+import ActivitiesList from "./components/dashboard/activities/ActivitiesList"
+import AddActivities from "./components/dashboard/activities/AddActivities"
+import EditActivities from "./components/dashboard/activities/EditActivities"
+
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+     <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Link to="/admin-dashboard" />}></Route>
+          <Route path="/login" element={<Login />}></Route>
+          <Route path="/admin-dashboard" element={
+            <PrivateRoutes>
+              <RoleBaseRoutes requiredRole={["admin"]}>
+               <AdminDashboard />
+              </RoleBaseRoutes>
+            </PrivateRoutes>
+            }>
+              <Route index element={<AdminPage />}></Route>
+              <Route path='/admin-dashboard/activities' element={<ActivitiesList />}>
+              </Route>
+              <Route path='/admin-dashboard/add-activities' element={<AddActivities />}>
+              </Route>
+              <Route path='/admin-dashboard/activities/:id' element={<EditActivities />}>
+              </Route>
+            </Route>
+          <Route path="/employee-dashboard" element={<EmployeeDashboard />}></Route>
+        </Routes>
+     </BrowserRouter>
   )
 }
 
-export default App
+export default App;
