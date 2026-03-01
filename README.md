@@ -37,7 +37,7 @@ Admins have full control over the system, while employees have limited access to
 ### 👩‍💻 Employee Dashboard
 - View personal profile
 - Upload profile image
-- View completed tasks
+- View completed activities
 - View total earnings (calculated automatically)
 - View active loans
 - View loan deductions
@@ -59,7 +59,7 @@ Admins have full control over the system, while employees have limited access to
 - React Router DOM
 - Axios
 - React Toastify
-- Tailwind CSS (if used)
+- Tailwind CSS
 
 ### Backend
 - Node.js
@@ -94,7 +94,7 @@ employee-management-system/
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone <your-repo-link>
+git clone https://github.com/Dorcas-296/Employee-Management-System
 cd employee-management-system
 
 Backend Setup
@@ -153,9 +153,9 @@ PUT /api/employees/:id
 DELETE /api/employees/:id
 Tasks
 
-POST /api/tasks
+POST /api/activities
 
-GET /api/tasks/:employeeId
+GET /api/activities/:employeeId
 
 Loans
 
