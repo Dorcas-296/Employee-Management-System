@@ -15,21 +15,29 @@ const AdminSidebar = () => {
           <FaTachometerAlt />
           <span>Dashboard</span>
         </NavLink>
-        <NavLink to="/admin-dashboard"
-        className="flex items-center space-x-4 block py-2.5 px-6 rounded">
+
+        <NavLink to="/admin-dashboard/employees"
+        className={({isActive}) => `${isActive ? "bg-purple-400 " : " "}flex items-center space-x-4 block py-2.5 px-6 rounded`}
+        >
           <FaUsers />
           <span>Employees</span>
         </NavLink>
+
         <NavLink to="/admin-dashboard/activities"
-        className={({isActive}) => `${isActive ? "bg-purple-400 " : " "} flex items-center space-x-4 block py-2.5 px-6 rounded`}>
+        className={({isActive}) => `${isActive ? "bg-purple-400 " : " "} flex items-center space-x-4 block py-2.5 px-6 rounded`}
+        end>
           <FaTasks />
           <span>Activities</span>
         </NavLink>
+
         <NavLink to="/admin-dashboard"
-        className="flex items-center space-x-4 block py-2.5 px-6 rounded">
+        className="flex items-center space-x-4 block py-2.5 px-6 rounded"
+        >
           <FaMoneyBill />
           <span>Loans</span>
-        </NavLink><NavLink to="/admin-dashboard"
+        </NavLink>
+        
+        <NavLink to="/admin-dashboard"
         className="flex items-center space-x-4 block py-2.5 px-6 rounded">
           <FaSignOutAlt />
           <span>Settings</span>

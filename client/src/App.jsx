@@ -8,6 +8,10 @@ import AdminPage from "./components/dashboard/AdminPage"
 import ActivitiesList from "./components/dashboard/activities/ActivitiesList"
 import AddActivities from "./components/dashboard/activities/AddActivities"
 import EditActivities from "./components/dashboard/activities/EditActivities"
+import EmployeesList from "./components/dashboard/employee/EmployeesList"
+import AddEmployee from "./components/dashboard/employee/AddEmployees"
+import EditEmployees from "./components/dashboard/employee/EditEmployees"
+
 
 
 function App() {
@@ -31,6 +35,15 @@ function App() {
               </Route>
               <Route path='/admin-dashboard/activities/:id' element={<EditActivities />}>
               </Route>
+
+              <Route index element={<AdminPage />}></Route>
+              <Route path='/admin-dashboard/employees' element={<EmployeesList />}>
+              </Route>
+              <Route path='/admin-dashboard/add-employee' element={<AddEmployee />}>
+              </Route>
+              <Route path='/admin-dashboard/employees/:id' element={<EditEmployees />}>
+              </Route>
+
             </Route>
           <Route path="/employee-dashboard" element={<EmployeeDashboard />}></Route>
         </Routes>
